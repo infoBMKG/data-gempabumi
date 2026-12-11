@@ -1,17 +1,20 @@
 # Data Gempabumi Terbuka BMKG
-Data Gempabumi Terbuka BMKG telah tersedia di portal https://data.bmkg.go.id/gempabumi dengan format XML dan JSON yang terdiri atas:
-1. Gempabumi Terbaru (`autogempa.xml` dan `autogempa.json`)
-2. Daftar 15 Gempabumi M 5.0+ (`gempaterkini.xml` dan `gempaterkini.json`)
-3. Daftar 15 Gempabumi Dirasakan (`gempadirasakan.xml` dan `gempadirasakan.json`)
+Data Gempabumi Terbuka BMKG telah tersedia di portal https://www.bmkg.go.id/data/gempabumi dengan format XML dan JSON yang terdiri atas:
+1. Gempabumi Terbaru JSON (`https://www.bmkg.go.id/publik/gempa`)
+2. Gempabumi Terbaru XML (`https://www.bmkg.go.id/publik/xml/gempa`)
+3. Daftar 15 Gempabumi M 5.0+ JSON (`https://www.bmkg.go.id/publik/gempa/m5`)
+4. Daftar 15 Gempabumi M 5.0+ XML (`https://www.bmkg.go.id/publik/xml/gempa/m5`)
+5. Daftar 15 Gempabumi Dirasakan JSON (`https://www.bmkg.go.id/publik/gempa/dirasakan`)
+6. Daftar 15 Gempabumi Dirasakan XML (`https://www.bmkg.go.id/publik/xml/gempa/dirasakan`)
 
 Berikut kode baris pemrograman PHP yang digunakan dalam mengolah data-data gempabumi tersebut.
 
 ## Mengolah Data XML Gempabumi
 
-#### Kode Baris PHP untuk Mengolah Data `autogempa.xml`
+#### Kode Baris PHP untuk Mengolah Data Gempabumi Terbaru
 ```php
 <?php
-  $data = simplexml_load_file("https://data.bmkg.go.id/DataMKG/TEWS/autogempa.xml") or die("Gagal mengakses!");
+  $data = simplexml_load_file("https://www.bmkg.go.id/publik/xml/gempa") or die("Gagal mengakses!");
   echo "<h2>Gempabumi Terbaru</h2>";
   echo "Tanggal: " . $data->gempa->Tanggal . "<br>";
   echo "Jam: " .  $data->gempa->Jam . "<br>";
@@ -28,10 +31,10 @@ Berikut kode baris pemrograman PHP yang digunakan dalam mengolah data-data gempa
 ?>
 ```
 
-#### Kode Baris PHP untuk Mengolah Data `gempaterkini.xml`
+#### Kode Baris PHP untuk Mengolah Data Gempabumi M 5.0+
 ```php
 <?php
-  $data = simplexml_load_file("https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.xml") or die ("Gagal ambil!");
+  $data = simplexml_load_file("https://www.bmkg.go.id/publik/xml/gempa/m5") or die ("Gagal ambil!");
   echo "<h2>Daftar 15 Gempabumi M 5.0+</h2>";
   $i = 1;
   foreach($data->gempa as $gempaM5) {
@@ -51,10 +54,10 @@ Berikut kode baris pemrograman PHP yang digunakan dalam mengolah data-data gempa
 ?>
 ```
 
-#### Kode Baris PHP untuk Mengolah Data `gempadirasakan.xml`
+#### Kode Baris PHP untuk Mengolah Data Gempabumi Dirasakan
 ```php
 <?php
-  $data = simplexml_load_file("https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.xml") or die ("Gagal ambil!");
+  $data = simplexml_load_file("https://www.bmkg.go.id/publik/xml/gempa/dirasakan") or die ("Gagal ambil!");
   echo "<h2>Daftar 15 Gempabumi Dirasakan</h2>";
   $i = 1;
   foreach($data->gempa as $gempaDirasakan) {
