@@ -1,6 +1,6 @@
 <?php
-  // Kode Baris PHP untuk Mengolah Data autogempa.xml
-  $data = simplexml_load_file("https://data.bmkg.go.id/DataMKG/TEWS/autogempa.xml") or die("Gagal mengakses!");
+  // Kode Baris PHP untuk Mengolah Data Gempa Terbaru
+  $data = simplexml_load_file("https://www.bmkg.go.id/publik/xml/gempa") or die("Gagal mengakses!");
   echo "<h2>Gempabumi Terbaru</h2>";
   echo "Tanggal: " . $data->gempa->Tanggal . "<br>";
   echo "Jam: " .  $data->gempa->Jam . "<br>";
@@ -13,5 +13,5 @@
   echo "Lokasi: " . $data->gempa->Wilayah . "<br>";
   echo "Potensi: " . $data->gempa->Potensi . "<br>";
   echo "Dirasakan: " . $data->gempa->Dirasakan . "<br>";
-  echo "Shakemap: <br><img src=\"https://data.bmkg.go.id/DataMKG/TEWS/" . $data->gempa->Shakemap . "\" alt=\"Gempabumi Terbaru\">";
+  echo "Shakemap: <br><img src=\"https://cdn.bmkg.go.id/" . $data->gempa->Shakemap . "\" alt=\"Gempabumi Terbaru\">";
 ?>
