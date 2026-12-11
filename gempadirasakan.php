@@ -1,6 +1,6 @@
 <?php
-  // Kode Baris PHP untuk Mengolah Data gempadirasakan.xml
-  $data = simplexml_load_file("https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.xml") or die ("Gagal ambil!");
+  // Kode Baris PHP untuk Mengolah Data Gempabumi Dirasakan
+  $data = simplexml_load_file("https://www.bmkg.go.id/publik/xml/gempa/dirasakan") or die ("Gagal ambil!");
   echo "<h2>Daftar 15 Gempabumi Dirasakan</h2>";
   $i = 1;
   foreach($data->gempa as $gempaDirasakan) {
